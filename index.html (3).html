@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Image Hosting - Premium UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600&display=swap');
+
+        :root { --primary: #ff003c; --bg-dark: #080808; --glass: rgba(18, 18, 18, 0.8); }
+        body { background-color: var(--bg-dark); color: #e0e0e0; font-family: 'Inter', sans-serif; overflow-x: hidden; margin: 0; }
+        .heading-font { font-family: 'Orbitron', sans-serif; }
+
+        /* Top Premium Glow */
+        .top-accent { height: 4px; width: 100%; background: linear-gradient(90deg, #000, var(--primary), #000); position: fixed; top: 0; left: 0; z-index: 100; box-shadow: 0 0 15px var(--primary); }
+
+        /* Matrix Background */
+        #matrix { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.12; }
+
+        /* Realistic Sharingan Eye Loader */
+        .sharingan-eye { width: 90px; height: 90px; background: radial-gradient(circle, var(--primary) 30%, #400 70%, #000 100%); border: 2px solid #1a1a1a; border-radius: 50%; position: relative; margin: 0 auto; box-shadow: 0 0 25px var(--primary); animation: pulse 2s infinite alternate; }
+        .pupil { position: absolute; top: 50%; left: 50%; width: 15px; height: 15px; background: #000; border-radius: 50%; transform: translate(-50%, -50%); z-index: 2; }
+        .tomoe-wrap { width: 100%; height: 100%; position: absolute; animation: rotateSharingan 2.5s linear infinite; }
+        .tomoe { position: absolute; width: 8px; height: 8px; background: #000; border-radius: 50% 50% 0 50%; transform: rotate(45deg); }
+        .t1 { top: 22%; left: 45%; } .t2 { bottom: 28%; left: 22%; transform: rotate(-60deg); } .t3 { bottom: 28%; right: 22%; transform: rotate(150deg); }
+
+        @keyframes rotateSharingan { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { from { transform: scale(0.95); opacity: 0.8; } to { transform: scale(1.05); opacity: 1; } }
+
+        .glass-card { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; transition: all 0.4s ease; }
+        .glass-card:hover { border-color: var(--primary); }
+
+        .btn-jutsu { background: linear-gradient(135deg, #80001e, var(--primary)); color: white; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; font-weight: 700; cursor: pointer; border: none; }
+        .btn-jutsu:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 0, 60, 0.4); }
+
+        #notification { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; padding: 10px 25px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 1000; box-shadow: 0 4px 15px rgba(255,0,60,0.5); }
+    </style>
+</head>
+<body>
+    <div class="top-accent"></div>
+    <canvas id="matrix"></canvas>
+    <div id="notification"><i class="fas fa-check-circle mr-2"></i> LINK COPIED SUCCESSFULLY!</div>
+
+    <div class="container mx-auto px-4 py-12 flex flex-col items-center min-h-screen">
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-extrabold heading-font text-white tracking-tight mb-2">FREE IMAGE HOSTING</h1>
+            <div class="flex items-center justify-center gap-2">
+                <span class="h-[1px] w-8 bg-red-600"></span>
+                <p class="text-red-500 text-[10px] font-semibold tracking-[4px] uppercase">​>_NEO_ANAMIX Storage Protocol</p>
+                <span class="h-[1px] w-8 bg-red-600"></span>
+            </div>
+        </header>
+
+        <div class="flex justify-center mb-10">
+            <div class="glass-card px-8 py-3 flex flex-col items-center border-b-2 border-b-red-600">
+                <span class="text-[9px] text-gray-500 uppercase font-bold tracking-widest mb-1">Total Photos Hosted</span>
+                <span id="counter" class="text-3xl font-black heading-font text-white">1000</span>
+            </div>
+        </div>
+
+        <main class="w-full max-w-lg">
+            <div class="glass-card p-6 md:p-8">
+                <div id="uploadBox">
+                    <div onclick="document.getElementById('fileInput').click()" 
+                         class="border-2 border-dashed border-zinc-800 rounded-xl p-12 mb-6 cursor-pointer hover:border-red-600/50 hover:bg-white/[0.02] transition-all group text-center">
+                        <i class="fas fa-expand text-4xl text-zinc-700 group-hover:text-red-600 mb-4 transition duration-500"></i>
+                        <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider">Drag & Drop or Click to Upload</p>
+                        <input type="file" id="fileInput" class="hidden" accept="image/*" onchange="startJutsu()">
+                    </div>
+                    <button onclick="document.getElementById('fileInput').click()" class="btn-jutsu w-full py-4 rounded-xl">SELECT IMAGE</button>
+                </div>
+
+                <div id="loaderArea" class="hidden py-8 text-center">
+                    <div class="sharingan-eye">
+                        <div class="tomoe-wrap">
+                            <div class="tomoe t1"></div>
+                            <div class="tomoe t2"></div>
+                            <div class="tomoe t3"></div>
+                        </div>
+                        <div class="pupil"></div>
+                    </div>
+                    <p class="text-red-500 font-bold text-[11px] heading-font tracking-widest animate-pulse mt-6">SHARINGAN ACTIVATED</p>
+                </div>
+
+                <div id="resultArea" class="hidden text-center">
+                    <div class="flex items-center justify-center gap-2 mb-6 py-2 px-4 bg-green-500/10 rounded-full border border-green-500/20">
+                        <span class="text-green-500 text-[10px] font-bold uppercase tracking-widest">Photo Hosting Success!</span>
+                    </div>
+                    <img id="imagePreview" src="" class="w-full rounded-lg border border-zinc-800 shadow-2xl mb-6">
+                    <input type="text" id="linkBox" readonly class="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-lg text-red-500 text-center text-[11px] font-mono mb-4">
+                    <button onclick="copyLink()" class="btn-jutsu w-full py-4 rounded-xl">COPY IMAGE LINK</button>
+                    <button onclick="location.reload()" class="w-full text-zinc-500 text-[10px] pt-4 uppercase tracking-widest">Upload New Scroll</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-auto pt-16 pb-8 text-center w-full">
+            <a href="https://t.me/techbyanamul7xby" target="_blank" class="bg-[#0088cc] text-white px-8 py-3 rounded-full font-bold text-[11px] inline-flex items-center hover:bg-white hover:text-black transition-all mb-12 shadow-lg">
+                <i class="fab fa-telegram-plane mr-2 text-sm"></i> JOIN TELEGRAM CHANNEL
+            </a>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 text-zinc-600 text-[10px] uppercase tracking-[2px]">
+                <p>Dev: <span class="text-zinc-300">​>_NEO_ANAMIX</span></p>
+                <p>Powered By: <span class="text-red-700">ARX Cyber Venom</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix'); const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const chars = "ｱｲｳｴｵｶｷｸｹｺ0123456789"; const fontSize = 14; const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(8, 8, 8, 0.08)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#300"; ctx.font = fontSize + "px monospace";
+            drops.forEach((y, i) => {
+                const text = chars[Math.floor(Math.random()*chars.length)];
+                ctx.fillText(text, i*fontSize, y*fontSize);
+                if(y*fontSize > canvas.height && Math.random() > 0.985) drops[i]=0;
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 50);
+
+        const API_KEY = 'ec5ec8130dbd171fd343bcc4ad6abdcc';
+        let count = parseInt(localStorage.getItem('ninja_scrolls_count')) || 1000;
+        document.getElementById('counter').innerText = count;
+
+        async function startJutsu() {
+            const file = document.getElementById('fileInput').files[0]; if(!file) return;
+            document.getElementById('uploadBox').classList.add('hidden');
+            document.getElementById('loaderArea').classList.remove('hidden');
+            const formData = new FormData(); formData.append('image', file);
+            try {
+                const res = await fetch('https://api.imgbb.com/1/upload?key=' + API_KEY, { method: 'POST', body: formData });
+                const data = await res.json();
+                if(data.success) {
+                    setTimeout(() => {
+                        document.getElementById('loaderArea').classList.add('hidden');
+                        document.getElementById('resultArea').classList.remove('hidden');
+                        document.getElementById('imagePreview').src = data.data.url;
+                        document.getElementById('linkBox').value = data.data.url;
+                        count++; localStorage.setItem('ninja_scrolls_count', count);
+                        document.getElementById('counter').innerText = count;
+                    }, 3000);
+                }
+            } catch (e) { alert("UPLOAD FAILED!"); location.reload(); }
+        }
+
+        function copyLink() {
+            const link = document.getElementById('linkBox'); link.select();
+            document.execCommand('copy');
+            const notify = document.getElementById('notification');
+            notify.style.top = '30px';
+            setTimeout(() => notify.style.top = '-100px', 3000);
+        }
+    </script>
+</body>
+</html>
